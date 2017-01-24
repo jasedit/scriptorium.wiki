@@ -6,6 +6,28 @@ UnicodeDecodeError: 'ascii' codec can't decode byte 0xe2 in position 229: ordina
 ```
 which indicates a non-ASCII character is somewhere in the document. Common Unicode characters which are easy to miss include smart quotes ( “ ” ‘ ’), the em dash (—), and accented letters.
 
+# LaTeX Error: File Not Found
+
+An error looking like:
+```
+! LaTeX Error: File `abstract\unhbox\voidb@x \kern 0em\vbox {\hrule width0.5emh
+eight0.5pt\kern -0.3ex}\relax test.tex' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: tex)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.65 \input{\myabstract}
+                        ^^M
+No pages of output.
+Transcript written on paper.log.
+```
+
+in which an `\input` statement cannot find a file is often due to the existence of an underscore in a filename listed in the document frontmatter. By default, MultiMarkdown sanitizes the values in the frontmatter when converting to LaTeX, which includes converting any `_` to `\_`, which breaks filename operations.
+
 # Grouped Citations
 
 How do I include multiple citations in a single block? I want something like [1-3], as opposed to [1][2][3].
