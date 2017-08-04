@@ -36,4 +36,6 @@ To group three citations together, the format is very similar to a normal citati
 
 # Cleaning Repository
 
+The easiest method to clean a scriptorium document folder of LaTeX generated files is to use `scriptorium clean`, which will remove all files which are generated as part of the `build` command.
+
 If you are using git, there's a simple way to clean the commonly generated files from the document generation process. From the command line, `git ls-files --others -i --exclude-standard | xargs rm` will delete all files which are in the repository and are currently being ignored, which by default includes the byproducts. If the document is not in a git repository, or files are not committed which should be, this command will not work as expected.
