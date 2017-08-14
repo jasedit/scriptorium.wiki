@@ -6,6 +6,8 @@ UnicodeDecodeError: 'ascii' codec can't decode byte 0xe2 in position 229: ordina
 ```
 which indicates a non-ASCII character is somewhere in the document. Common Unicode characters which are easy to miss include smart quotes ( “ ” ‘ ’), the em dash (—), and accented letters.
 
+This can potentially be fixed by using xelatex for building documents, which can be enabled using the command `scriptorium config LATEX_CMD xelatex`.
+
 # LaTeX Error: File Not Found
 
 An error looking like:
